@@ -1,0 +1,39 @@
+<div class="login-container">
+  <h2 class="title">Welcome Back to <span class="highlight">TCS Food Corner</span></h2>
+
+  <form (ngSubmit)="loginWithMobile()" #mobileLoginForm="ngForm" class="login-form">
+    <label for="mobile" class="input-label">Mobile Number</label>
+    <div class="input-group">
+      <span class="input-icon">📱</span>
+      <input 
+        type="tel" 
+        id="mobile" 
+        name="mobile" 
+        required 
+        pattern="[0-9]{10}" 
+        [(ngModel)]="mobileNumber" 
+        #mobile="ngModel" 
+        placeholder="Enter 10-digit mobile number"
+        class="styled-input"
+      />
+    </div>
+    <div *ngIf="mobile.invalid && (mobile.dirty || mobile.touched)" class="error-text">
+      Please enter a valid 10-digit mobile number.
+    </div>
+    <button type="submit" [disabled]="mobileLoginForm.invalid" class="btn-primary">
+      Login with Mobile
+    </button>
+  </form>
+
+  <div class="divider"><span>OR</span></div>
+
+  <div class="social-login">
+    <p class="social-text">Connect with Social Media</p>
+    <button class="btn-social google" (click)="loginWithGoogle()">
+      <span class="icon">G</span> Google
+    </button>
+    <button class="btn-social facebook" (click)="loginWithFacebook()">
+      <span class="icon">f</span> Facebook
+    </button>
+  </div>
+</div>
